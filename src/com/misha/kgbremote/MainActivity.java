@@ -128,13 +128,13 @@ public class MainActivity extends Activity {
 
         // ---------- верхний ряд: питание, домой, назад ----------
         LinearLayout top = row();
-        LinearLayout.LayoutParams lp1 = new LinearLayout.LayoutParams(0, dp(52), 1f);
+        LinearLayout.LayoutParams lp1 = new LinearLayout.LayoutParams(0, dp(46), 1f);
         lp1.setMargins(dp(4), 0, dp(4), 0);
         top.addView(makeKey("ПИТАНИЕ", 13, A, NA, 0xBD, 0x42, true, false), lp1);
         top.addView(makeKey("ДОМОЙ", 13, A, NA, 0xE6, 0x19, false, false),
-                new LinearLayout.LayoutParams(0, dp(52), 1f));
+                new LinearLayout.LayoutParams(0, dp(46), 1f));
         top.addView(makeKey("НАЗАД", 13, A, NA, 0xDA, 0x25, false, false),
-                new LinearLayout.LayoutParams(0, dp(52), 1f));
+                new LinearLayout.LayoutParams(0, dp(46), 1f));
         root.addView(top);
 
         // ---------- крестовина ----------
@@ -146,7 +146,7 @@ public class MainActivity extends Activity {
         padLp.topMargin = dp(14);
         root.addView(pad, padLp);
 
-        int cell = dp(62);
+        int cell = dp(58);
 
         LinearLayout r1 = row();
         r1.addView(spacer(), new LinearLayout.LayoutParams(0, cell, 1f));
@@ -174,7 +174,7 @@ public class MainActivity extends Activity {
 
         // ---------- низ: звук, каналы, меню ----------
         LinearLayout vol = row();
-        LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(0, dp(50), 1f);
+        LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(0, dp(46), 1f);
         vlp.setMargins(dp(4), dp(6), dp(4), dp(4));
         vol.addView(makeKey("ГРОМКОСТЬ +", 11, A, NA, 0x1B, 0xE4, false, false), vlp);
         vol.addView(makeKey("ГРОМКОСТЬ −", 11, B, NB, 0x40, 0xBF, false, false), vlp);
@@ -182,7 +182,7 @@ public class MainActivity extends Activity {
         root.addView(vol);
 
         LinearLayout ch = row();
-        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, dp(50), 1f);
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, dp(46), 1f);
         clp.setMargins(dp(4), 0, dp(4), 0);
         ch.addView(makeKey("КАНАЛ +", 12, B, NB, 0x55, 0xAA, false, false), clp);
         ch.addView(makeKey("КАНАЛ −", 12, B, NB, 0x5A, 0xA5, false, false), clp);
@@ -191,7 +191,7 @@ public class MainActivity extends Activity {
 
         // ---------- источники сигнала: строка 1 ----------
         LinearLayout src1 = row();
-        LinearLayout.LayoutParams s1lp = new LinearLayout.LayoutParams(0, dp(44), 1f);
+        LinearLayout.LayoutParams s1lp = new LinearLayout.LayoutParams(0, dp(40), 1f);
         s1lp.setMargins(dp(4), dp(6), dp(4), 0);
 
         src1.addView(makeKey("ИСТОЧНИК", 11, A, NA, 0xD4, 0xD4 ^ 0xFF, false, false), s1lp);
@@ -202,7 +202,7 @@ public class MainActivity extends Activity {
 
         // ---------- источники сигнала: строка 2 ----------
         LinearLayout src2 = row();
-        LinearLayout.LayoutParams s2lp = new LinearLayout.LayoutParams(0, dp(44), 1f);
+        LinearLayout.LayoutParams s2lp = new LinearLayout.LayoutParams(0, dp(40), 1f);
         s2lp.setMargins(dp(4), dp(6), dp(4), 0);
         src2.addView(makeKey("HDMI 1", 11, A, NA, 0xC8, 0xC8 ^ 0xFF, false, false), s2lp);
         src2.addView(makeKey("HDMI 2", 11, A, NA, 0xC9, 0xC9 ^ 0xFF, false, false), s2lp);
@@ -215,10 +215,18 @@ public class MainActivity extends Activity {
         status.setTextColor(C_DIM);
         status.setTextSize(11);
         status.setGravity(Gravity.CENTER);
-        status.setPadding(0, dp(10), 0, 0);
+        status.setPadding(0, dp(6), 0, 0);
         root.addView(status);
 
-        setContentView(root);
+        // ScrollView-обёртка: если экран невысокий, содержимое прокручивается,
+        // а не обрезается снизу (LinearLayout фиксированные высоты не сжимает).
+        android.widget.ScrollView scroll = new android.widget.ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.setBackgroundColor(C_BG);
+        scroll.addView(root, new android.widget.ScrollView.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT));
+        setContentView(scroll);
     }
 
     private void send(String label, int addr, int naddr, int cmd, int ncmd) {
