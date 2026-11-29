@@ -107,7 +107,7 @@ public class MainActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(C_BG);
-        root.setPadding(dp(18), dp(26), dp(18), dp(14));
+        root.setPadding(dp(18), dp(22), dp(18), dp(18));
 
         TextView title = new TextView(this);
         title.setText("SW-LED43UA403");
@@ -146,7 +146,7 @@ public class MainActivity extends Activity {
         padLp.topMargin = dp(14);
         root.addView(pad, padLp);
 
-        int cell = dp(70);
+        int cell = dp(62);
 
         LinearLayout r1 = row();
         r1.addView(spacer(), new LinearLayout.LayoutParams(0, cell, 1f));
