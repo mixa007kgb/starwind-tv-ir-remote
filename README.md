@@ -1,4 +1,4 @@
-﻿# ИК-пульт для STARWIND SW-LED43UA403
+# ИК-пульт для STARWIND SW-LED43UA403
 
 Приложение под Android для телефона с ИК-передатчиком (проверено на Huawei P10 Plus).
 
