@@ -8,7 +8,11 @@
 
 <img src="docs/icon.png" width="96" alt="Иконка">
 
-Так выглядит на телефоне (Huawei P10 Plus):
+<img src="docs/demo.gif" width="300" alt="Демонстрация">
+
+Внизу экрана видно, какой код ушёл: «HDMI 1 · 00 7F C8 37». Один кадр — одно нажатие.
+
+Полный экран (Huawei P10 Plus):
 
 <img src="docs/screen.png" width="280" alt="Экран пульта">
 
